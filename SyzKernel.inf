@@ -1,0 +1,39 @@
+; ============================================================================
+;  Syz Security 0.5.2_test — SyzKernel.inf
+;  说明：本驱动为传统内核服务（非 PnP），实际由 SyzService.exe --load-driver
+;        通过服务控制管理器加载，此 INF 仅作为手动安装/参考使用。
+; ============================================================================
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%ProviderName%
+DriverVer=12/14/2026,0.5.2.0
+CatalogFile=SyzKernel.cat
+
+[DestinationDirs]
+DefaultDestDir=12
+
+[Manufacturer]
+%ProviderName%=SyzSecurity,NTamd64
+
+[SyzSecurity.NTamd64]
+%DeviceDesc%=SyzKernel_Install, SyzKernel
+
+[SyzKernel_Install]
+CopyFiles=@SyzKernel.sys
+
+[SyzKernel_Install.Services]
+AddService=SyzKernel,0x00000002,SyzKernel_Service
+
+[SyzKernel_Service]
+DisplayName=%ServiceDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\SyzKernel.sys
+
+[Strings]
+ProviderName="Syz's Studio"
+DeviceDesc="Syz Security 内核事件驱动"
+ServiceDesc="SyzKernel"
